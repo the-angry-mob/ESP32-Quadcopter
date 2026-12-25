@@ -1,0 +1,47 @@
+Selected CLI and USB readings from different stages on the classic ESP32.
+Transcribed excerpts. Do not paste this file into a CLI.
+
+ESPF ESP32 v0.2.1 120a1a6 Feb  4 2025 21:46:48 1.43 8.4.0 201103
+
+[Early "stats", requested gyro and loop rates 2000 Hz]
+gyro_r: 777us, 861us/i, 77.7%, 903 Hz
+cpu_0: 997us, 1104us/i, 99.7%, 903 Hz
+TOTAL: 1045us, 95.3%
+
+["stats" after "get i2c_speed" returned 400, still requesting 2000 Hz]
+gyro_r: 393us, 197us/i, 39.3%, 2000 Hz
+cpu_0: 542us, 271us/i, 54.2%, 2000 Hz
+TOTAL: 646us, 47.1%
+
+[Fault on the sensor path]
+devices: NO_GYRO, NO_BARO, NO_MAG
+arming flags: NO_GYRO FAILSAFE RX_FAILSAFE CLI MSP
+
+[Early functional radio, arm requested inside CLI]
+devices: MPU6050/I2C, NO_BARO, NO_MAG
+arming flags: CLI ARM_SWITCH
+
+[After settings changes, before restart]
+arming flags: FAILSAFE RX_FAILSAFE CLI MSP REBOOT_REQUIRED
+
+[Later working CLI, after sensor replacement and loop change]
+cpu freq: 240 MHz
+gyro clock: 8000 Hz
+gyro rate: 2000 Hz
+loop rate: 1000 Hz
+mixer rate: 1000 Hz
+accel rate: 500 Hz
+baro rate: 0 Hz
+mag rate: 0 Hz
+devices: MPU6050/I2C, NO_BARO, NO_MAG
+input: 50 Hz, 13.87 Hz, 0.14
+arming flags: CLI MSP
+rescue mode: 2
+uptime: 175.1
+
+[USB-only, tilt_check with receiver unpowered]
+roll +0.6 pitch -0.5 | M1-M4 1000 1000 1000 1000 | R/P/Y/T/AUX1 (1500, 1500, 1500, 1000, 1500) | flags 0x6 | I2C 4
+
+[Later USB-only tilt check with working receiver, see tilt.csv]
+ANGLE observed. Four commands returned to 1000 with SwA OFF.
+I2C count unchanged at 4

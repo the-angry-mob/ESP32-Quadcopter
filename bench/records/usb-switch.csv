@@ -1,0 +1,4 @@
+state,throttle_us,aux1_us,armed,m1_us,m2_us,m3_us,m4_us,i2c_count
+off,1000,1000,no,1000,1000,1000,1000,4
+on,1000,2000,yes,1072,1070,1070,1070,4
+off_again,1000,1000,no,1000,1000,1000,1000,4
