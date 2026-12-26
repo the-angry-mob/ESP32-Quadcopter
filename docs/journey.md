@@ -6,19 +6,19 @@ I started by trying to make a little 3D model move. By the end I was reading mot
 
 ## Where it began: the printable frame (November 19)
 
-Before I had the flight electronics working, I started a conversation with Claude to explore a 5-inch printed FPV frame. I wanted something that looked good and was straightforward to print. I then realized I had larger propellers and wanted to use the motors I already owned. The discussion moved to a larger design, with a separate ESP32 flight controller and a possible ESP32-CAM for video. Those early CAD and camera ideas were proposals, not claims about the final flying configuration. I struggled with the Blender imports and with understanding what every part was for. I sent printable parts to my university and started learning electronics while waiting for the prints.
+Before I had the flight electronics working, I began by exploring a 5-inch printed FPV frame. I wanted something that looked good and was straightforward to print. I then realized I had larger propellers and wanted to use the motors I already owned. The discussion moved to a larger design, with a separate ESP32 flight controller and a possible ESP32-CAM for video. Those early CAD and camera ideas were proposals, not claims about the final flying configuration. I struggled with the Blender imports and with understanding what every part was for. I sent printable parts to my university and started learning electronics while waiting for the prints.
 
 | Early receiver | Blue printed arm, ESC | Blue printed arm, motor |
 | --- | --- | --- |
-| ![Receiver from my original Claude conversation](../images/build/claude-early-receiver.png) | ![Early blue printed arm and taped speed controller](../images/build/claude-blue-arm-esc.png) | ![Early gold motor on blue printed arm](../images/build/claude-blue-arm-motor.png) |
+| ![Receiver during the early build](../images/build/early-receiver.png) | ![Early blue printed arm and taped speed controller](../images/build/early-blue-arm-esc.png) | ![Early gold motor on blue printed arm](../images/build/early-blue-arm-motor.png) |
 
 These are photos from the early project, not proof that the proposed frame or camera system was used on the final aircraft. The final image on the README shows a later black frame. I am not including the abandoned CAD concepts as ready-to-print files, because I did not verify that they match the final build.
 
-## Days 1 and 2: learning the basics with Claude
+## Days 1 and 2: learning the basics
 
-My original goal was to understand each component instead of simply copying instructions. I asked what a breadboard, GPIO, power distribution board and throttle stick actually were. I was worried about the difference between USB power and the board's internal voltage. The first hurdle was an MPU6050 that lit up but was not detected, even after trying replacement hardware. I also encountered a serial-port error, a model that sometimes froze, and fast yaw drift while the sensor was stationary. The original chat documents these as separate symptoms, not a single proven fault.
+My original goal was to understand each component instead of simply copying instructions. I asked what a breadboard, GPIO, power distribution board and throttle stick actually were. I was worried about the difference between USB power and the board's internal voltage. The first hurdle was an MPU6050 that lit up but was not detected, even after trying replacement hardware. I also encountered a serial-port error, a model that sometimes froze, and fast yaw drift while the sensor was stationary. These were separate symptoms, not a single proven fault.
 
-I reported completing the sensor milestone and then the receiver milestone. The handoff to ChatGPT was at Day 3, when I wanted to start dealing with the motors and ESCs. The original Claude conversation and my 15-page saved excerpt are the source for this early chapter. The following entries describe the later assembly and repair work with ChatGPT.
+The sensor and radio were the first two milestones. Day 3 marked the transition to the motors and ESCs. The following entries describe the later assembly and repairs.
 
 ## The breadboard came out first
 

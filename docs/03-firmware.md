@@ -8,10 +8,14 @@
 
 Already seeing `ESPF ESP32 v0.2.1` in the CLI? Skip flashing. Save your working settings before experimenting. Flashing can erase them.
 
-1. Get the **classic ESP32** package for **v0.2.1** from [ESP-FC releases](https://github.com/rtlopez/esp-fc/releases). Match the chip on the board. The other targets have different images.
+1. Download the [included classic ESP32 v0.2.1 archive](../firmware/espfc_v0.2.1_esp32_0x00.bin.zip) or get the same package from [ESP-FC releases](https://github.com/rtlopez/esp-fc/releases/tag/v0.2.1). Match the chip on the board. The other targets have different images.
 2. Extract the release. Read the [flashing instructions for the version I used](https://github.com/rtlopez/esp-fc/blob/120a1a6edee4d197c7aaca386cef4ee2190be1b3/README.md#flashing). For that release's combined ESP32 image, open [Espressif's web flasher](https://espressif.github.io/esptool-js/) in a Web Serial capable browser. Close any program already using the port.
 3. Choose **Connect**, select the board's port, add the combined firmware file at **0x00**, then **Program**. Use this offset only for the matching combined image. If the package has multiple binaries, follow its own address map.
 4. When programming completes, disconnect the flasher, unplug USB, connect the sensor as shown in [chapter 2](02-wiring.md) and reconnect USB. Keep the frame level and still.
+
+![Flashing workflow for the combined firmware image](../images/diagrams/flashing.svg)
+
+[Archive verification and upstream license](../firmware/README.md).
 
 ## 2. Connect from Ubuntu
 

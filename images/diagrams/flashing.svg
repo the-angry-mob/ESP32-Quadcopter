@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="535" viewBox="0 0 1200 535" role="img" aria-labelledby="title desc">
+<title id="title">ESP-FC firmware flashing workflow</title><desc id="desc">Extract the classic ESP32 archive, connect ESP Tool, choose the combined file at address 0x00, program and restart.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#152d42}.title{font-weight:bold;font-size:32px;fill:#fff}.sub{font-size:16px;fill:#cfe5f3}.h{font-weight:bold;font-size:20px}.n{fill:#fff;font-weight:bold;font-size:20px}.p{font-size:15px}.s{font-size:13px;fill:#456275}.card{fill:#fff;stroke:#bdced9;stroke-width:2}</style></defs>
+<rect width="1200" height="535" rx="12" fill="#f3f7fa"/>
+<rect width="1200" height="91" rx="12" fill="#152d42"/>
+<text x="32" y="40" class="title">Flash ESP-FC v0.2.1</text><text x="32" y="67" class="sub">Illustrated workflow · classic ESP32 combined image only</text>
+<g>
+<rect x="30" y="123" width="265" height="334" rx="12" class="card"/><circle cx="63" cy="156" r="18" fill="#216bb0"/><text x="63" y="163" text-anchor="middle" class="n">1</text><text x="91" y="163" class="h">Extract</text>
+<rect x="54" y="194" width="217" height="95" rx="8" fill="#e6f0f7" stroke="#a6c2d3"/>
+<path d="M72 210h29l10 10h142v53H72Z" fill="#e4b449" stroke="#8b692c" stroke-width="2"/>
+<text x="162" y="243" text-anchor="middle" class="p">ESP-FC archive</text><text x="162" y="262" text-anchor="middle" class="s">.bin.zip</text>
+<text x="54" y="326" class="p">Extract:</text><rect x="54" y="343" width="217" height="40" rx="5" fill="#e8eff4"/><text x="162" y="368" text-anchor="middle" class="p">firmware_0x00.bin</text>
+<text x="54" y="410" class="s">Verify the classic ESP32 target.</text>
+<rect x="315" y="123" width="265" height="334" rx="12" class="card"/><circle cx="348" cy="156" r="18" fill="#216bb0"/><text x="348" y="163" text-anchor="middle" class="n">2</text><text x="376" y="163" class="h">Connect</text>
+<rect x="339" y="193" width="217" height="110" rx="6" fill="#183b53"/>
+<text x="447" y="220" text-anchor="middle" class="n">ESP Tool</text><rect x="353" y="241" width="100" height="36" rx="5" fill="#216bb0"/><text x="403" y="264" text-anchor="middle" class="white p" fill="#fff" style="fill:white">Connect</text>
+<rect x="470" y="232" width="70" height="51" rx="6" fill="#d7e4eb"/><text x="505" y="262" text-anchor="middle" class="s">ESP32</text>
+<text x="339" y="326" class="p">Select the USB serial port.</text><text x="339" y="355" class="s">Close Configurator first.</text><text x="339" y="381" class="s">Keep battery and ESC power</text><text x="339" y="399" class="s">physically disconnected.</text>
+<rect x="600" y="123" width="265" height="334" rx="12" class="card"/><circle cx="633" cy="156" r="18" fill="#216bb0"/><text x="633" y="163" text-anchor="middle" class="n">3</text><text x="661" y="163" class="h">Add file</text>
+<text x="624" y="205" class="s">Flash address</text><rect x="624" y="217" width="217" height="40" rx="5" fill="#f3f7fa" stroke="#a6c2d3"/><text x="642" y="243" class="h">0x00</text>
+<text x="624" y="286" class="s">Selected file</text><rect x="624" y="298" width="217" height="40" rx="5" fill="#f3f7fa" stroke="#a6c2d3"/><text x="732" y="323" text-anchor="middle" class="p">firmware_0x00.bin</text>
+<text x="624" y="371" class="s">Address applies to this exact</text><text x="624" y="390" class="s">combined release image.</text>
+<rect x="885" y="123" width="285" height="334" rx="12" class="card"/><circle cx="918" cy="156" r="18" fill="#216bb0"/><text x="918" y="163" text-anchor="middle" class="n">4</text><text x="946" y="163" class="h">Program</text>
+<rect x="909" y="195" width="237" height="45" rx="6" fill="#216bb0"/><text x="1027" y="224" text-anchor="middle" class="n">Program</text>
+<rect x="909" y="252" width="237" height="24" rx="6" fill="#b6d7cd"/><rect x="909" y="252" width="155" height="24" rx="6" fill="#11836e"/>
+<text x="909" y="305" class="p">Wait for completion.</text><text x="909" y="335" class="p">Disconnect and power-cycle.</text><text x="909" y="369" class="s">Connect Configurator and</text><text x="909" y="388" class="s">read the firmware version.</text>
+</g>
+<rect x="30" y="480" width="1140" height="36" rx="8" fill="#152d42"/>
+<text x="50" y="504" class="p" style="fill:white">Skip flashing if the correct firmware is already installed. Back up configuration privately before reinstalling.</text>
+</svg>

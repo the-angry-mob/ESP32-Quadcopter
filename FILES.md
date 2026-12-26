@@ -8,7 +8,7 @@ If you're building the quad, follow the numbered guides. If you just want to see
 
 | File | Purpose |
 | --- | --- |
-| [README.md](README.md) | Project front page, story, photos and tutorial navigation |
+| [README.md](README.md) | Illustrated step-by-step build tutorial and navigation |
 | FILES.md | This index |
 | [.gitignore](.gitignore) | Excludes local caches, private notes, environment files and ordinary logs |
 
@@ -26,6 +26,13 @@ If you're building the quad, follow the numbered guides. If you just want to see
 | [07-rebuild.md](docs/07-rebuild.md) | How to transfer the electronics to a new chassis |
 | [journey.md](docs/journey.md) | The story of the repairs and the first steady hover |
 | [troubleshooting.md](docs/troubleshooting.md) | Faults indexed by symptom and arming flags |
+
+## firmware/ — ESP-FC release
+
+- [README.md](firmware/README.md) — firmware version and origin.
+- [espfc_v0.2.1_esp32_0x00.bin.zip](firmware/espfc_v0.2.1_esp32_0x00.bin.zip) — supplied archive.
+- [SHA256SUMS](firmware/SHA256SUMS) — archive integrity checksum.
+- [LICENSE-ESP-FC.txt](firmware/LICENSE-ESP-FC.txt) — upstream license.
 
 ## bench/ — scripts and measurements
 
@@ -64,5 +71,5 @@ If you're building the quad, follow the numbered guides. If you just want to see
 | build/ — power and ESCs | [battery.jpg](images/build/battery.jpg), [power-board.jpg](images/build/power-board.jpg), [esc.jpg](images/build/esc.jpg), [signal-ground.jpg](images/build/signal-ground.jpg) |
 | build/ — repairs | [imu-damage.jpg](images/build/imu-damage.jpg), [odd-motor.jpg](images/build/odd-motor.jpg), [broken-arm.jpg](images/build/broken-arm.jpg) |
 | setup/ | [receiver.png](images/setup/receiver.png), [modes.png](images/setup/modes.png), [failsafe.jpg](images/setup/failsafe.jpg), [motors.png](images/setup/motors.png), [idle.jpg](images/setup/idle.jpg) |
-| diagrams/ | [esp32-pins.png](images/diagrams/esp32-pins.png), [power.png](images/diagrams/power.png), [Quad-X-layout.png](images/diagrams/Quad-X-layout.png), [tilt-results.png](images/diagrams/tilt-results.png) |
-| build/ — original Claude stage | [claude-early-receiver.png](images/build/claude-early-receiver.png), [claude-blue-arm-esc.png](images/build/claude-blue-arm-esc.png), [claude-blue-arm-motor.png](images/build/claude-blue-arm-motor.png) |
+| diagrams/ | [esp32-pins.png](images/diagrams/esp32-pins.png), [power.png](images/diagrams/power.png), [Quad-X-layout.png](images/diagrams/Quad-X-layout.png), [tilt-results.png](images/diagrams/tilt-results.png), [wiring.svg](images/diagrams/wiring.svg), [flashing.svg](images/diagrams/flashing.svg) |
+| build/ — early design stage | [early-receiver.png](images/build/early-receiver.png), [early-blue-arm-esc.png](images/build/early-blue-arm-esc.png), [early-blue-arm-motor.png](images/build/early-blue-arm-motor.png) |

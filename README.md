@@ -1,107 +1,139 @@
-# I built a quadcopter around an ESP32
+# ESP32 Quadcopter — Build Guide
 
-**It flew. It held a steady hover.** A few days earlier I was staring at a perfectly responsive 3D drone on my laptop while the four real motors sat completely still.
+Build a manually controlled Quad X using a classic ESP32 development board, an MPU6050 motion sensor, four ESCs and a FlySky radio. This guide covers the hardware, wiring, firmware installation, configuration and checks used on the pictured project.
 
-![My assembled black Quad X on the workbench with four gold motors, two-blade props and the FlySky radio](images/build/quad.jpg)
+![Assembled quadcopter on the workbench](images/build/quad.jpg)
 
-*The assembled quad on my workbench. The hover is my observation as the builder. The measurements below come from the bench.*
-
-I started this project as a first-year engineering student. I had a soldering iron on loan, a pile of jumper wires and a question I kept asking in different ways. **How do I know which part is actually working?**
-
-I began in November 2026 with Claude, exploring a printable frame and learning the basics, then moved to ChatGPT after the initial sensor and radio milestones. [Read the complete build history, including the original blue-frame photos](docs/journey.md). The camera and CAD concepts were exploratory; only the manual quadcopter hover is confirmed.
-
-This is the guide I wanted then. It follows the signal from a switch on my FlySky radio all the way to four motor commands. Along the way I broke a sensor, printed a replacement arm, found a mismatched motor and used little Python programs to see what the controller was doing.
-
-**[Start the build](docs/01-parts.md)** · [Wiring](docs/02-wiring.md) · [What broke](docs/troubleshooting.md) · [Replay the measurements](bench/README.md) · [Printable mounting guide](reference/Quad-X-mounting-guide.pdf)
+[Parts](#1-parts-list) · [Wiring](#2-wiring) · [Firmware](#3-install-the-firmware) · [Configuration](#4-configure-the-flight-controller) · [Motor layout](#5-motor-layout) · [Checklist](#6-before-flight) · [Troubleshooting](#troubleshooting)
 
 > [!CAUTION]
-> **Take all four propellers and loose nuts off before any bench work.** Disconnect the LiPo and USB before changing wires. Leave the flight pack physically disconnected for all Python checks. On this build a radio switch can arm the controller even over USB. Keep powered motor tests separate.
+> Remove all propellers, loose nuts and adapters before bench work. Disconnect the flight battery and USB before changing wiring. Keep motor power isolated while configuring the electronics. Verify voltage, polarity, signal levels and failsafe before using the aircraft. Follow local flight rules and test only in an appropriate authorized area.
 
-## The hardware in one minute
+## 1. Parts list
 
-| Job | What I used |
+| Qty | Component | Used in this build |
+| ---: | --- | --- |
+| 1 | Flight controller | Classic ESP32 WROOM development board, 30 pins |
+| 1 | Motion sensor | MPU6050 breakout, I²C |
+| 1 + 1 | Radio | FlySky FS-i6X and FS-iA6B receiver |
+| 4 | Motors | Matching A2212 brushless motors |
+| 4 | ESCs | 30 A, conventional PWM |
+| 1 | Power distribution | XT60 PDB with regulated 5 V output |
+| 1 | Battery | Zippy Compact 2200 mAh LiPo |
+| 4 | Propellers | 2 × 1045 and 2 × 1045R |
+| 1 | Airframe | Quad X frame with printed arms and mounts |
+
+You will also need a multimeter, soldering tools, insulated connections, a USB data cable, a compatible balance charger, appropriate fasteners and eye protection. Confirm voltage/current ratings and propeller clearance for your own components.
+
+**Full instructions:** [Parts, tools and airframe assembly](docs/01-parts.md).
+
+## 2. Wiring
+
+The ESP32 receives motion information over I²C and radio commands over PPM. It sends one PWM signal to each ESC. The PDB distributes battery power to the ESCs and provides regulated 5 V to the flight controller and receiver. The MPU6050 takes 3.3 V.
+
+![Connection schematic: ESP32, MPU6050, PPM receiver and four ESC signals](images/diagrams/wiring.svg)
+
+| Connection | ESP32 pin |
 | --- | --- |
-| Read motion and compute corrections | Classic ESP32 development board running [ESP-FC v0.2.1](https://github.com/rtlopez/esp-fc/tree/120a1a6edee4d197c7aaca386cef4ee2190be1b3) and an external MPU6050 |
-| Send commands from the ground | FlySky FS-i6X transmitter and FS-iA6B receiver using one PPM signal wire |
-| Turn the motors | Four separate 30 A speed controllers (ESCs), conventional 50 Hz PWM and four matching A2212 motors |
-| Carry the load | Quad X frame with printed arms, two 1045 and two 1045R propellers |
-| Distribute power | Zippy Compact 2200 mAh LiPo and an XT60 power distribution board with a regulated 5 V output |
-| Configure and observe | Ubuntu, Betaflight Configurator 10.10.0 and Python 3 |
+| MPU6050 SDA / SCL | GPIO21 / GPIO22 |
+| MPU6050 VCC / GND | 3V3 / GND |
+| FlySky PPM signal | GPIO35 (3.3 V logic; verify level) |
+| ESC 1 / 2 / 3 / 4 signal | GPIO27 / GPIO25 / GPIO4 / GPIO12 |
+| Regulated 5 V / common ground | VIN / GND (verify board requirements) |
 
-**ESP-FC runs on the ESP32.** Betaflight Configurator is the desktop interface I used to talk to it. I did not write the flight firmware. This build uses manual throttle and ANGLE self-leveling. A steady hover still takes a pilot.
+![ESP32 header pin map](images/diagrams/esp32-pins.png)
 
-## Follow the build
+![Separate battery, regulated 5 V and 3.3 V power paths](images/diagrams/power.png)
 
-Each chapter ends with a check. Stop at the first one that fails.
+Use common signal ground. Do not route motor current through the ESP32. Keep individual ESC regulator outputs isolated, and never connect raw pack voltage to VIN. Verify the receiver signal level and the exact ESP32 header labels, especially if you use another revision.
 
-| Step | Open this guide | What you should be able to show |
-| --- | --- | --- |
-| 01 | [Choose parts and lay out the frame](docs/01-parts.md) | The propeller paths fit, and you can point to the front |
-| 02 | [Wire the ESP32, sensor, receiver and ESCs](docs/02-wiring.md) | You can trace the battery, 5 V and 3.3 V paths separately |
-| 03 | [Install ESP-FC and align the MPU6050](docs/03-firmware.md) | The model follows the physical frame on all three axes |
-| 04 | [Bind the FlySky and verify loss of signal](docs/04-radio.md) | Each stick and switch moves its own channel, and you can verify link loss |
-| 05 | [Check motor order, rotation and idle](docs/05-motors.md) | Each output controls the correct bare motor |
-| 06 | [Check the correction direction and prepare for flight](docs/06-hover.md) | A tilted frame asks the lower side for more lift |
-| 07 | [Move everything to a new frame](docs/07-rebuild.md) | You can repeat the checks after disturbing the wiring |
+**Full instructions:** [Wiring, component photos and electrical checks](docs/02-wiring.md).
 
-## The test that finally made sense to me
+## 3. Install the firmware
 
-I raised the **left** side of the drone with the flight battery disconnected. The **right** side was now lower. If self-leveling was working, which motors would the ESP32 ask to speed up?
+This build uses [ESP-FC v0.2.1 by rtlopez](https://github.com/rtlopez/esp-fc/releases/tag/v0.2.1), not stock Betaflight firmware. The desktop configuration interface is [Betaflight Configurator 10.10.0](https://github.com/betaflight/betaflight-configurator/releases/tag/10.10.0).
 
-The answer was **M1 and M2**. The controller asked them for 1107 and 1105 microseconds. The left pair stayed at 1080. Then I tried the other three sides.
+1. Download the [ESP32 firmware archive](firmware/espfc_v0.2.1_esp32_0x00.bin.zip) from this repository, or the same named release from upstream. Extract `firmware_0x00.bin`. Use the classic ESP32 target only.
+2. Connect the ESP32 by USB, with motor power and the flight pack disconnected. If ESP-FC is already installed, save your settings and skip flashing.
+3. Open [Espressif ESP Tool](https://espressif.github.io/esptool-js/) in a Web Serial-capable browser. Close any other serial application and select **Connect**.
+4. Select the board's serial port. Add the extracted combined binary at flash address **0x00** and choose **Program**. This address applies to the supplied combined image, not arbitrary firmware files.
+5. When programming finishes, disconnect and power-cycle the board.
 
-![Four top views showing the lower motor pair receiving larger commands in each tilt test](images/diagrams/tilt-results.png)
+![Illustrated firmware installation workflow](images/diagrams/flashing.svg)
 
-These are commands. The motors had no flight battery and stayed still. This let me check the direction of the correction without a spinning propeller. I still had to check the physical motor wiring separately.
+The [firmware directory](firmware/README.md) includes the archive checksum, exact upstream version and original license.
 
-**Try it without hardware.** From the project folder, run this with Python 3.9 or newer. No additional downloads or Python packages are needed after you have the project.
+**Full instructions:** [Flashing, USB connection and sensor checks](docs/03-firmware.md).
 
-```bash
-python3 bench/tools/replay.py
-```
+## 4. Configure the flight controller
 
-[See the original readings](bench/records/tilt.csv) · [Understand the calculation](bench/README.md) · [See the settings I recorded](reference/settings.md)
+Use USB with the flight battery removed. In Betaflight Configurator, select the correct serial port. Check `version`, `status`, `get pin` and `stats` in the CLI before using the recorded settings on another board.
 
-## What broke and what I learned
+### Motion sensor
+- Detect the MPU6050 and confirm the I²C pins match the wiring.
+- In Setup, check that the 3D model follows roll, pitch and yaw correctly. Correct the physical sensor alignment before calibrating the accelerometer.
+- Set the frame flat and still when calibrating. Repeat alignment checks whenever the sensor is moved or flipped.
 
-| What I saw | What I checked or changed |
+[Sensor setup and troubleshooting](docs/03-firmware.md).
+
+### Radio
+- Bind the receiver according to the FlySky manual; choose PPM output and the matching Receiver configuration.
+- Use the Receiver tab to identify the sticks and auxiliary channels. In this setup SwA moves AUX 1 and SwB moves AUX 2.
+- Configure ARM and ANGLE in the Modes tab. Verify the actual low and high positions, and the response to loss of signal with the motor supply isolated.
+
+| Receiver | Modes |
 | --- | --- |
-| The gyro loop was set to 2000 Hz but ran at about 903 Hz | I compared `stats` before and after changing the I²C speed to 400 kHz. At that stage the measured rate reached 2000 Hz. I later ran the control loop at 1000 Hz. |
-| The MPU lit up but the controller reported `NO_GYRO` | One module got dangerously hot and a wire melted. I stopped, replaced the damaged parts and checked detection again. An LED only tells part of the story. |
-| A forward tilt looked like a roll | I corrected the sensor orientation before calibrating level. A level reading alone had fooled me. |
-| The sticks moved on screen but the motors stayed silent | I separated receiver input, arming status, motor commands and ESC power into four checks. |
-| All four motors spun counterclockwise | With all power off I swapped two of the three motor leads on M1 and M4, then checked each direction again with props removed. |
-| Moving the ESP32 stopped the motors | One lead went back onto the wrong pin. Now I label both ends before unplugging anything. |
-| M4 had a different KV rating | I replaced the odd motor. The spread in starting commands was still 40 µs afterwards. Matching labels alone could never tell me the idle setting. |
-| My USB check stopped with `0x6` | The receiver had lost power. The ESP32 was still talking to the laptop. I checked the receiver supply and repeated the test. |
+| ![Receiver configuration](images/setup/receiver.png) | ![ARM and ANGLE configuration](images/setup/modes.png) |
 
-| A different motor on M4 | A broken mount on M2 |
+**Full instructions:** [Radio, switches and failsafe](docs/04-radio.md). [Recorded settings](reference/settings.md).
+
+## 5. Motor layout
+
+Look down on the quad, nose facing away from you.
+
+![Quad X motor placement and direction](images/diagrams/Quad-X-layout.png)
+
+| Motor | Position | Signal | Rotation from above |
+| --- | --- | --- | --- |
+| M4 | Front left | GPIO12 | CW |
+| M2 | Front right | GPIO25 | CCW |
+| M3 | Rear left | GPIO4 | CCW |
+| M1 | Rear right | GPIO27 | CW |
+
+Compare the mixer and output protocol with your ESC documentation. Check the actual motor assignments and directions independently of the model preview. Do not attach propellers until the checks in the motor chapter and preflight checklist are complete.
+
+**Full instructions:** [Motor settings, ESC calibration precautions and rotation checks](docs/05-motors.md).
+
+## 6. Before flight
+
+1. Review the [preflight checklist](reference/checklist.md) and inspect the frame, connectors, wiring and battery.
+2. Verify sensor alignment, receiver channel behavior and loss-of-signal response with motor power isolated.
+3. Complete the motor checks with all propellers removed and separately confirm standalone power.
+4. With power disconnected, check the propeller pairings, rotation, retention and clearance.
+5. Have an experienced pilot inspect the build before flying in an appropriate authorized area.
+
+[Self-leveling and first hover](docs/06-hover.md) · [Rebuilding on another chassis](docs/07-rebuild.md) · [Printable layout](reference/Quad-X-mounting-guide.pdf)
+
+## Troubleshooting
+
+| Symptom | Where to start |
 | --- | --- |
-| <img src="images/build/odd-motor.jpg" alt="The motor marked A2212/15T 930KV that I replaced" width="310"> | <img src="images/build/broken-arm.jpg" alt="The broken printed arm and detached motor mount, with the motor still attached by its wires" width="230"> |
-| The one label I should have read sooner. | I printed and fitted a replacement arm before flight. |
+| Sensor lights but `NO_GYRO` appears | [Sensor detection](docs/03-firmware.md) |
+| Model tilts on the wrong axis | [Sensor alignment](docs/03-firmware.md#5-set-orientation-before-level-calibration) |
+| Radio moves in Configurator but motors do not | [Signal, arming and motor checks](docs/troubleshooting.md) |
+| Motor starts late or spins the wrong way | [Motor configuration](docs/05-motors.md) |
+| Board stops communicating | [USB and firmware chapter](docs/03-firmware.md) |
 
-[Full repair notes with photos](docs/troubleshooting.md) · [Build log](docs/journey.md)
+[Complete troubleshooting guide](docs/troubleshooting.md). The [build log](docs/journey.md) documents the real repairs and the reported first steady hover, separately from the tutorial.
 
-## Motor map
+## Repository contents
 
-Look straight down. The nose points away from you, between M4 and M2. The GPIO column comes from the [classic ESP32 target](https://github.com/rtlopez/esp-fc/blob/120a1a6edee4d197c7aaca386cef4ee2190be1b3/lib/Espfc/src/Target/TargetESP32.h). Compare `get pin` on your own board before connecting anything.
+- [docs/](docs/README.md): seven detailed chapters, troubleshooting and build log.
+- [firmware/](firmware/README.md): ESP-FC v0.2.1 archive, checksum and upstream license.
+- [images/](images/README.md): build photos, wiring drawings and configuration screenshots.
+- [reference/](reference/README.md): recorded settings, checklist, printable mounting guide and sources.
+- [bench/](bench/README.md): recorded measurements, offline replay and diagnostic notes.
 
-| Motor | Location | Signal pin | Spin from above | My prop label |
-| --- | --- | --- | --- | --- |
-| M4 | Front left | D12 | ↻ Clockwise | 1045R |
-| M2 | Front right | D25 | ↺ Counterclockwise | 1045 |
-| M3 | Rear left | D4 | ↺ Counterclockwise | 1045 |
-| M1 | Rear right | D27 | ↻ Clockwise | 1045R |
+For the full file list, see [FILES.md](FILES.md).
 
-The label convention can differ between propellers. Check the blade shape and the actual motor direction. [Open the illustrated map](images/diagrams/Quad-X-layout.png).
-
-## Inside the repository
-
-- [docs/](docs/README.md) contains the illustrated tutorials, build log and fault finder.
-- [images/](images/README.md) contains the real build photos, screenshots and technical drawings.
-- [bench/](bench/README.md) contains the Linux USB tools, recorded data, offline replay and simulated tests.
-- [reference/](reference/README.md) contains the settings, printable layouts, parts references and a bench checklist.
-
-[Browse every file and what it does](FILES.md) · [Firmware, manuals and credits](reference/sources.md)
-
-Built and flown by [the-angry-mob](https://github.com/the-angry-mob). If you're stuck on a similar build, the most helpful thing you can share is **the last check that worked and the first one that failed**.
+**Credits:** ESP-FC belongs to [rtlopez and contributors](https://github.com/rtlopez/esp-fc); Betaflight Configurator and Espressif tools retain their respective licenses. [Sources and credits](reference/sources.md).

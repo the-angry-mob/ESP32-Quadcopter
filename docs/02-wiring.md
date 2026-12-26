@@ -9,6 +9,8 @@ I started by confusing three jobs. The **power distribution board (PDB)** splits
 
 ![Power diagram showing battery to PDB, raw pack voltage to ESCs, regulated 5 V to VIN and receiver, and 3.3 V to the MPU](../images/diagrams/power.png)
 
+![Connection schematic with signal paths, voltage rails and common signal ground](../images/diagrams/wiring.svg)
+
 ## 1. Find the correct side of the ESP32
 
 Face the metal shield towards you and turn the USB port **down**. The pins appear mirrored if you look at the back. That mattered when I flipped the board to make the USB port accessible.

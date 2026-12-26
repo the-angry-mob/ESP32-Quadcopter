@@ -14,6 +14,12 @@ The photos show different stages of the same project. The early wiring, damaged 
 
 [Radio screenshots](../docs/04-radio.md) · [Motor screenshots](../docs/05-motors.md) · [Repair photos](../docs/journey.md) · [Tilt diagram](diagrams/tilt-results.png) · [Full placement map](diagrams/Quad-X-layout.png)
 
+## Wiring and firmware workflow
+
+![ESP32, MPU6050, receiver and ESC connections](diagrams/wiring.svg)
+
+![Firmware flashing workflow](diagrams/flashing.svg)
+
 ## Board and later settings
 
 | The ESP32 I used | The later minimum throttle value |
@@ -23,8 +29,8 @@ The photos show different stages of the same project. The early wiring, damaged 
 
 ## The first design stage
 
-These three photos come from the original Claude conversation, before the later black-frame build. [Read the start of the journey](../docs/journey.md#where-it-began-the-printable-frame-november-19).
+These photographs show the original blue-frame design before the later black-frame build. [Read the start of the journey](../docs/journey.md#where-it-began-the-printable-frame-november-19).
 
 | Receiver | Early arm and ESC | Early arm and motor |
 | --- | --- | --- |
-| ![Early receiver](build/claude-early-receiver.png) | ![Blue printed arm with ESC](build/claude-blue-arm-esc.png) | ![Blue printed arm with motor](build/claude-blue-arm-motor.png) |
+| ![Early receiver](build/early-receiver.png) | ![Blue printed arm with ESC](build/early-blue-arm-esc.png) | ![Blue printed arm with motor](build/early-blue-arm-motor.png) |

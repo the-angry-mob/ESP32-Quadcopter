@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+<title id="title">ESP32 Quadcopter connection schematic</title>
+<desc id="desc">MPU6050 connected via I2C to GPIO21 and GPIO22; receiver PPM to GPIO35; ESC signals to GPIO27, GPIO25, GPIO4 and GPIO12. Separate voltage rails and common ground.</desc>
+<defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#152d42} .title{font-size:32px;font-weight:bold;fill:white}.sub{font-size:16px;fill:#cfe5f3}.head{font-size:19px;font-weight:bold}.label{font-size:16px;font-weight:bold}.note{font-size:14px;fill:#40596a}.small{font-size:13px}.white{fill:#fff}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.data{stroke:#11836e}.pwm{stroke:#216bb0}.power{stroke:#c64234}.gnd{stroke:#273749}.card{stroke:#c2d4df;stroke-width:2;fill:#fff}.board{fill:#183b53;stroke:#10293e;stroke-width:3}.pin{stroke:#fff;stroke-width:1.5}.term{stroke:#163044;stroke-width:1.5;fill:#fff}
+</style>
+<g id="ground"><path d="M0 0v10m-10 0h20m-7 5h14m-10 5h6" fill="none" stroke="#273749" stroke-width="2.4"/></g>
+</defs>
+<rect width="1200" height="790" rx="12" fill="#f3f7fa"/>
+<rect width="1200" height="91" rx="12" fill="#152d42"/>
+<text x="32" y="40" class="title">Wiring schematic</text><text x="32" y="67" class="sub">Classic ESP32 · MPU6050 · FS-iA6B (PPM) · four PWM ESCs</text>
+<text x="32" y="120" class="note">Functional pin diagram — match printed board labels, not the drawn physical positions.</text>
+
+<!-- sensor module -->
+<rect x="30" y="148" width="270" height="208" rx="12" class="card"/>
+<rect x="45" y="165" width="126" height="171" rx="9" fill="#1e68a7"/>
+<rect x="61" y="200" width="64" height="60" rx="4" fill="#143747" stroke="#93c8d8"/>
+<text x="93" y="235" text-anchor="middle" class="white small">MPU6050</text>
+<text x="190" y="178" class="head">Sensor</text>
+<text x="280" y="210" text-anchor="end" class="label">VCC</text>
+<text x="280" y="252" text-anchor="end" class="label">SDA</text>
+<text x="280" y="294" text-anchor="end" class="label">SCL</text>
+<text x="280" y="336" text-anchor="end" class="label">GND</text>
+<circle cx="300" cy="204" r="5" class="term"/><circle cx="300" cy="246" r="5" class="term"/><circle cx="300" cy="288" r="5" class="term"/><circle cx="300" cy="330" r="5" class="term"/>
+
+<!-- Receiver -->
+<rect x="30" y="393" width="270" height="188" rx="12" class="card"/>
+<rect x="45" y="411" width="130" height="151" rx="8" fill="#233b4a"/>
+<text x="110" y="450" text-anchor="middle" class="white label">FlySky</text><text x="110" y="471" text-anchor="middle" class="white small">FS-iA6B</text>
+<path d="M56 420L45 397M164 420l11 -23" fill="none" stroke="#273749" stroke-width="3"/>
+<text x="188" y="425" class="head">PPM/CH1</text>
+<text x="280" y="459" text-anchor="end" class="label">Signal</text><text x="280" y="504" text-anchor="end" class="label">+5 V</text><text x="280" y="549" text-anchor="end" class="label">GND</text>
+<circle cx="300" cy="453" r="5" class="term"/><circle cx="300" cy="498" r="5" class="term"/><circle cx="300" cy="543" r="5" class="term"/>
+
+<!-- Controller block -->
+<rect x="464" y="148" width="275" height="433" rx="15" class="board"/>
+<text x="601" y="180" text-anchor="middle" class="white head">ESP32 WROOM</text>
+<rect x="548" y="210" width="108" height="123" rx="9" fill="#cbd7de" stroke="#a2b4c0" stroke-width="2"/>
+<text x="602" y="265" text-anchor="middle" class="head">ESP32</text><text x="602" y="287" text-anchor="middle" class="small">classic</text>
+<rect x="577" y="526" width="50" height="43" rx="5" fill="#bbc8d0"/><text x="602" y="552" text-anchor="middle" class="small">USB</text>
+<g class="white label">
+<text x="478" y="210" class="white">3V3</text><text x="478" y="252" class="white">D21</text><text x="478" y="294" class="white">D22</text><text x="478" y="336" class="white">GND</text>
+<text x="478" y="459" class="white">D35</text><text x="478" y="504" class="white">VIN</text><text x="478" y="549" class="white">GND</text>
+<text x="724" y="241" text-anchor="end" class="white">D27</text><text x="724" y="335" text-anchor="end" class="white">D25</text><text x="724" y="429" text-anchor="end" class="white">D4</text><text x="724" y="523" text-anchor="end" class="white">D12</text>
+</g>
+<g fill="#fff" stroke="#152d42" stroke-width="2">
+<circle cx="464" cy="204" r="5"/><circle cx="464" cy="246" r="5"/><circle cx="464" cy="288" r="5"/><circle cx="464" cy="330" r="5"/><circle cx="464" cy="453" r="5"/><circle cx="464" cy="498" r="5"/><circle cx="464" cy="543" r="5"/>
+<circle cx="739" cy="235" r="5"/><circle cx="739" cy="329" r="5"/><circle cx="739" cy="423" r="5"/><circle cx="739" cy="517" r="5"/>
+</g>
+
+<!-- sensor wires -->
+<path d="M305 204H459" class="wire power"/><path d="M305 246H459M305 288H459" class="wire data"/><path d="M305 330H459M305 543H459" class="wire gnd"/>
+<text x="380" y="196" text-anchor="middle" class="small">3.3 V</text>
+<text x="380" y="238" text-anchor="middle" class="small">I²C data</text><text x="380" y="280" text-anchor="middle" class="small">I²C clock</text>
+<path d="M305 453H459" class="wire data"/>
+<rect x="331" y="438" width="110" height="29" rx="5" fill="#fff" stroke="#11836e" stroke-dasharray="5 3"/>
+<text x="386" y="457" text-anchor="middle" class="small">3.3 V logic*</text>
+<path d="M305 498H459" class="wire power"/>
+<text x="382" y="490" text-anchor="middle" class="small">Regulated 5 V</text>
+<text x="382" y="535" text-anchor="middle" class="small">Common GND</text>
+<!-- power node and ground, crossing at hidden line -->
+<rect x="30" y="607" width="709" height="100" rx="10" class="card"/>
+<text x="50" y="635" class="head">Regulated PDB output</text><text x="50" y="658" class="note">Not raw battery voltage. USB unplugged.</text>
+<text x="50" y="682" class="note">5 V rail feeds VIN and receiver +5 V.</text>
+<circle cx="365" cy="638" r="5" fill="#c64234"/><text x="375" y="644" class="label">5 V</text>
+<use href="#ground" x="442" y="638"/>
+<text x="463" y="667" class="label">Common GND</text>
+<text x="463" y="688" class="note">PDB, sensor, radio, all ESCs</text>
+
+<!-- outputs -->
+<g>
+<rect x="872" y="194" width="296" height="82" rx="9" class="card"/>
+<rect x="887" y="209" width="110" height="50" rx="6" fill="#e3ad29"/><text x="942" y="239" text-anchor="middle" class="label">ESC 1</text>
+<circle cx="872" cy="235" r="5" class="term"/><text x="1015" y="224" class="label">M1 · Rear right</text><text x="1015" y="248" class="note">Signal + GND</text><use href="#ground" x="1145" y="245"/>
+<rect x="872" y="288" width="296" height="82" rx="9" class="card"/>
+<rect x="887" y="303" width="110" height="50" rx="6" fill="#e3ad29"/><text x="942" y="333" text-anchor="middle" class="label">ESC 2</text>
+<circle cx="872" cy="329" r="5" class="term"/><text x="1015" y="318" class="label">M2 · Front right</text><text x="1015" y="342" class="note">Signal + GND</text><use href="#ground" x="1145" y="339"/>
+<rect x="872" y="382" width="296" height="82" rx="9" class="card"/>
+<rect x="887" y="397" width="110" height="50" rx="6" fill="#e3ad29"/><text x="942" y="427" text-anchor="middle" class="label">ESC 3</text>
+<circle cx="872" cy="423" r="5" class="term"/><text x="1015" y="412" class="label">M3 · Rear left</text><text x="1015" y="436" class="note">Signal + GND</text><use href="#ground" x="1145" y="433"/>
+<rect x="872" y="476" width="296" height="82" rx="9" class="card"/>
+<rect x="887" y="491" width="110" height="50" rx="6" fill="#e3ad29"/><text x="942" y="521" text-anchor="middle" class="label">ESC 4</text>
+<circle cx="872" cy="517" r="5" class="term"/><text x="1015" y="506" class="label">M4 · Front left</text><text x="1015" y="530" class="note">Signal + GND</text><use href="#ground" x="1145" y="527"/>
+<path d="M744 235H867M744 329H867M744 423H867M744 517H867" class="wire pwm"/>
+</g>
+<text x="811" y="177" text-anchor="middle" class="label">PWM</text>
+<text x="872" y="588" class="note">ESC 5 V leads isolated.</text><text x="872" y="611" class="note">Separate pack power via PDB.</text><text x="872" y="634" class="note">Each ESC feeds its own motor.</text>
+<!-- footer -->
+<rect x="30" y="724" width="1140" height="44" rx="8" fill="#152d42"/>
+<text x="50" y="742" class="white small">* Verify the receiver signal voltage; use suitable level conversion if it exceeds 3.3 V.</text>
+<text x="50" y="759" class="white small">Never connect the LiPo and USB supplies together without a verified isolation design. Props removed during setup.</text>
+</svg>
