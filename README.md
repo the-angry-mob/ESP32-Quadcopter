@@ -10,7 +10,7 @@ Build a manually controlled Quad X using a classic ESP32 development board, an M
 > Remove all propellers, loose nuts and adapters before bench work. Disconnect the flight battery and USB before changing wiring. Keep motor power isolated while configuring the electronics. Verify voltage, polarity, signal levels and failsafe before using the aircraft. Follow local flight rules and test only in an appropriate authorized area.
 
 ## 1. Parts list
-
+jhg
 | Qty | Component | Used in this build |
 | ---: | --- | --- |
 | 1 | Flight controller | Classic ESP32 WROOM development board, 30 pins |
